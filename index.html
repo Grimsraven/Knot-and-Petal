@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Knot & Petal — Handmade with Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #fdf8f3;
+    --warm-white: #fff9f4;
+    --dusty-rose: #e8a598;
+    --deep-rose: #c97b6e;
+    --blush: #f5d5cc;
+    --sage: #8aab8e;
+    --deep-sage: #5e836b;
+    --sage-light: #d4e6d6;
+    --terracotta: #c4775a;
+    --warm-brown: #7a5c4f;
+    --dark: #2d2420;
+    --mid: #6b4f47;
+    --light-text: #9b7b74;
+    --border: #e8d5ce;
+    --shadow: rgba(122,92,79,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--blush); }
+  ::-webkit-scrollbar-thumb { background: var(--dusty-rose); border-radius: 3px; }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(253,248,243,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1.5px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    box-shadow: 0 2px 20px var(--shadow);
+  }
+
+  .logo {
+    display: flex; flex-direction: column; line-height: 1;
+  }
+  .logo-main {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem; font-weight: 700;
+    color: var(--deep-rose);
+    letter-spacing: -0.5px;
+  }
+  .logo-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--light-text);
+    margin-top: -2px;
+  }
+
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--mid);
+    text-decoration: none; transition: color 0.2s;
+  }
+  nav a:hover { color: var(--deep-rose); }
+
+  .cart-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--deep-rose); color: white;
+    border: none; border-radius: 50px;
+    padding: 0.5rem 1.2rem; cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 1px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cart-btn:hover { background: var(--terracotta); transform: translateY(-1px); }
+  .cart-count {
+    background: white; color: var(--deep-rose);
+    width: 20px; height: 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 700;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--cream) 50%, var(--sage-light) 100%);
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image: radial-gradient(circle, var(--deep-rose) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .hero-decor {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+  }
+  .hero-decor-1 { width: 400px; height: 400px; background: var(--blush); opacity: 0.6; top: -100px; right: -100px; }
+  .hero-decor-2 { width: 300px; height: 300px; background: var(--sage-light); opacity: 0.5; bottom: -80px; left: -80px; }
+  .hero-decor-3 { width: 200px; height: 200px; background: var(--blush); opacity: 0.4; bottom: 100px; right: 200px; }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 3rem 2rem;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--sage); color: white;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; padding: 0.4rem 1.2rem; border-radius: 50px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700; line-height: 1.1;
+    color: var(--dark); margin-bottom: 1rem;
+  }
+  .hero h1 em { color: var(--deep-rose); font-style: italic; }
+
+  .hero p {
+    font-size: 1.1rem; color: var(--mid);
+    font-weight: 300; line-height: 1.7;
+    max-width: 520px; margin: 0 auto 2.5rem;
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    background: var(--deep-rose); color: white;
+    padding: 1rem 2.5rem; border-radius: 50px;
+    text-decoration: none; font-weight: 700;
+    font-size: 0.9rem; letter-spacing: 1px;
+    transition: all 0.25s; box-shadow: 0 8px 30px rgba(201,123,110,0.4);
+  }
+  .hero-cta:hover { background: var(--terracotta); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,123,110,0.5); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; justify-content: center;
+    margin-top: 4rem; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--deep-rose);
+  }
+  .stat-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--light-text); margin-top: 2px; }
+
+  /* ── SECTION ── */
+  section { padding: 5rem 2rem; }
+
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-badge {
+    display: inline-block; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: var(--dark); line-height: 1.2;
+  }
+  .section-title em { color: var(--deep-rose); font-style: italic; }
+  .section-line {
+    width: 60px; height: 3px;
+    background: linear-gradient(to right, var(--dusty-rose), var(--sage));
+    margin: 1rem auto 0; border-radius: 2px;
+  }
+
+  /* ── FILTERS ── */
+  .filters {
+    display: flex; gap: 0.8rem; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 3rem;
+  }
+  .filter-btn {
+    padding: 0.5rem 1.4rem; border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: transparent; cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;
+    color: var(--mid); transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--deep-rose); color: white; border-color: var(--deep-rose);
+  }
+
+  /* ── PRODUCT GRID ── */
+  .products { max-width: 1300px; margin: 0 auto; }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.8rem;
+  }
+
+  .product-card {
+    background: var(--warm-white);
+    border-radius: 20px; overflow: hidden;
+    border: 1.5px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeUp 0.6s ease both;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px var(--shadow); }
+
+  .product-img {
+    width: 100%; height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4.5rem; position: relative;
+    overflow: hidden;
+  }
+
+  .product-badge-tag {
+    position: absolute; top: 12px; left: 12px;
+    font-size: 0.62rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 0.3rem 0.8rem;
+    border-radius: 50px; z-index: 2;
+  }
+  .tag-new { background: var(--sage); color: white; }
+  .tag-bestseller { background: var(--deep-rose); color: white; }
+  .tag-limited { background: var(--terracotta); color: white; }
+
+  .wishlist-btn {
+    position: absolute; top: 12px; right: 12px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: white; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; transition: transform 0.2s;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .wishlist-btn:hover { transform: scale(1.15); }
+
+  .product-body { padding: 1.2rem; }
+  .product-cat {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--sage); margin-bottom: 0.4rem;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 600; color: var(--dark);
+    margin-bottom: 0.4rem; line-height: 1.3;
+  }
+  .product-desc {
+    font-size: 0.78rem; color: var(--light-text);
+    line-height: 1.5; margin-bottom: 1rem;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .product-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--deep-rose);
+  }
+  .product-price span {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.75rem; font-weight: 300;
+    color: var(--light-text); text-decoration: line-through; margin-right: 4px;
+  }
+
+  .add-btn {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: var(--dark); color: white;
+    border: none; border-radius: 50px;
+    padding: 0.5rem 1.1rem; cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .add-btn:hover { background: var(--deep-rose); transform: scale(1.03); }
+  .add-btn.added { background: var(--sage); }
+
+  /* ── CART PANEL ── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(45,36,32,0.5);
+    z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-panel {
+    position: fixed; right: 0; top: 0; bottom: 0;
+    width: min(420px, 100vw);
+    background: var(--warm-white);
+    z-index: 201; display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: -10px 0 50px var(--shadow);
+  }
+  .cart-panel.open { transform: translateX(0); }
+
+  .cart-header {
+    padding: 1.5rem 1.8rem;
+    border-bottom: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--dark);
+  }
+  .close-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid var(--border); background: transparent;
+    cursor: pointer; font-size: 1.2rem; color: var(--mid);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .close-btn:hover { background: var(--blush); color: var(--dark); }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 1.5rem 1.8rem; }
+
+  .cart-empty {
+    text-align: center; padding: 3rem 0;
+  }
+  .cart-empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+  .cart-empty p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--light-text); font-style: italic;
+  }
+
+  .cart-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 0; border-bottom: 1px solid var(--border);
+    animation: fadeUp 0.3s ease both;
+  }
+  .cart-item-icon {
+    width: 56px; height: 56px; border-radius: 12px;
+    background: var(--blush); display: flex; align-items: center;
+    justify-content: center; font-size: 1.8rem; flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem; font-weight: 600; color: var(--dark);
+    margin-bottom: 0.2rem;
+  }
+  .cart-item-cat { font-size: 0.68rem; color: var(--light-text); letter-spacing: 1px; text-transform: uppercase; }
+  .cart-item-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; }
+  .cart-item-price { font-weight: 700; color: var(--deep-rose); font-size: 0.95rem; }
+
+  .qty-ctrl { display: flex; align-items: center; gap: 0.5rem; }
+  .qty-btn {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1.5px solid var(--border); background: transparent;
+    cursor: pointer; font-size: 1rem; color: var(--mid);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; line-height: 1;
+  }
+  .qty-btn:hover { background: var(--blush); border-color: var(--dusty-rose); }
+  .qty-num { font-weight: 700; font-size: 0.9rem; min-width: 20px; text-align: center; }
+
+  .remove-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--light-text); font-size: 1.1rem;
+    transition: color 0.2s;
+  }
+  .remove-btn:hover { color: var(--terracotta); }
+
+  .cart-footer { padding: 1.5rem 1.8rem; border-top: 1.5px solid var(--border); }
+
+  .cart-subtotal {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  .cart-subtotal-label { font-size: 0.8rem; color: var(--light-text); letter-spacing: 1px; text-transform: uppercase; }
+  .cart-subtotal-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; color: var(--dark);
+  }
+
+  .shipping-note {
+    background: var(--sage-light); border-radius: 10px;
+    padding: 0.7rem 1rem; margin: 1rem 0;
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; color: var(--deep-sage); font-weight: 700;
+  }
+
+  .checkout-btn {
+    width: 100%; padding: 1rem;
+    background: linear-gradient(135deg, var(--deep-rose), var(--terracotta));
+    color: white; border: none; border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 6px 25px rgba(201,123,110,0.4);
+    display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  }
+  .checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(201,123,110,0.5); }
+  .checkout-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ── PERKS ── */
+  .perks {
+    background: var(--dark); padding: 4rem 2rem;
+  }
+  .perks-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;
+  }
+  .perk { text-align: center; }
+  .perk-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  .perk-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: white; margin-bottom: 0.4rem;
+  }
+  .perk-text { font-size: 0.78rem; color: #9b8b87; line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--warm-brown);
+    color: #d4b8b0; text-align: center;
+    padding: 3rem 2rem;
+  }
+  footer .footer-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem; color: white; margin-bottom: 0.5rem;
+  }
+  footer p { font-size: 0.8rem; line-height: 1.8; }
+  footer a { color: var(--dusty-rose); text-decoration: none; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--dark); color: white;
+    padding: 0.8rem 1.8rem; border-radius: 50px;
+    font-size: 0.85rem; font-weight: 700;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    z-index: 300; transition: transform 0.3s; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+    .product-img { height: 160px; font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-main">Knot & Petal</span>
+    <span class="logo-sub">Handcrafted Treasures</span>
+  </div>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="#about">Our Story</a>
+    <a href="#perks">Shipping</a>
+  </nav>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛍️ Cart <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-decor hero-decor-1"></div>
+  <div class="hero-decor hero-decor-2"></div>
+  <div class="hero-decor hero-decor-3"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Pan India Shipping ✦</div>
+    <h1>Made with <em>love,</em><br>sewn with soul</h1>
+    <p>Discover one-of-a-kind crochet creations, delicate hankies, and whimsical thread art — each piece hand-crafted with care and intention.</p>
+    <a href="#shop" class="hero-cta">✿ Explore the Collection</a>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Handmade</div></div>
+      <div class="stat"><div class="stat-num">♡</div><div class="stat-label">Made with Love</div></div>
+      <div class="stat"><div class="stat-num">Pan</div><div class="stat-label">India Delivery</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SHOP SECTION -->
+<section id="shop">
+  <div class="products">
+    <div class="section-header">
+      <div class="section-badge">✦ The Collection ✦</div>
+      <h2 class="section-title">Shop our <em>Handcrafted</em> Pieces</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All Items</button>
+      <button class="filter-btn" onclick="filterProducts('crochet', this)">Crochet</button>
+      <button class="filter-btn" onclick="filterProducts('hankie', this)">Hankies</button>
+      <button class="filter-btn" onclick="filterProducts('thread', this)">Thread Art</button>
+      <button class="filter-btn" onclick="filterProducts('gift', this)">Gift Sets</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- PERKS -->
+<div class="perks" id="perks">
+  <div class="perks-grid">
+    <div class="perk">
+      <div class="perk-icon">📦</div>
+      <div class="perk-title">Pan India Shipping</div>
+      <div class="perk-text">We deliver to every corner of India — from Kashmir to Kanyakumari.</div>
+    </div>
+    <div class="perk">
+      <div class="perk-icon">🤝</div>
+      <div class="perk-title">Handmade Guarantee</div>
+      <div class="perk-text">Every piece is crafted by hand — no machines, no shortcuts, just love.</div>
+    </div>
+    <div class="perk">
+      <div class="perk-icon">🎁</div>
+      <div class="perk-title">Gift Wrapped</div>
+      <div class="perk-text">All orders come beautifully wrapped, perfect for gifting your loved ones.</div>
+    </div>
+    <div class="perk">
+      <div class="perk-icon">💬</div>
+      <div class="perk-title">WhatsApp Orders</div>
+      <div class="perk-text">Quick and easy ordering via WhatsApp — we're just a message away!</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="footer-logo">Knot & Petal</div>
+  <p>Each piece tells a story — of patience, of craft, and of love poured into every stitch.<br>
+  📍 Pan India Delivery &nbsp;|&nbsp; 📱 <a href="https://wa.me/917276027864">+91 72760 27864</a> &nbsp;|&nbsp; ✦ Handmade with Heart</p>
+  <p style="margin-top:1rem;font-size:0.72rem;opacity:0.6;">© 2025 Knot & Petal. All rights reserved.</p>
+</footer>
+
+<!-- CART OVERLAY + PANEL -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <div class="cart-title">🛍️ Your Cart</div>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🧶</div>
+      <p>Your cart is empty — fill it with something beautiful!</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Total</span>
+      <span class="cart-subtotal-val" id="cartTotal">₹0</span>
+    </div>
+    <div class="shipping-note">🚚 Free delivery across India on orders above ₹499</div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="checkoutWhatsApp()" disabled>
+      💬 Order via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS = [
+  // CROCHET
+  { id:1, name:"Blush Blossom Tote Bag", cat:"crochet", tag:"bestseller", emoji:"👜", bg:"#fce8e8", price:649, mrp:899, desc:"Hand-crocheted cotton tote in delicate blush pink. Spacious, sturdy & stylish." },
+  { id:2, name:"Sunflower Coaster Set", cat:"crochet", tag:"new", emoji:"🌻", bg:"#fff8e1", price:299, mrp:399, desc:"Set of 4 cheerful sunflower coasters — protect your table in style." },
+  { id:3, name:"Lavender Dream Headband", cat:"crochet", tag:"new", emoji:"💜", bg:"#f0e8ff", price:199, mrp:299, desc:"Soft, stretchy crochet headband in soothing lavender. One size fits all." },
+  { id:4, name:"Daisy Chain Bookmark Set", cat:"crochet", tag:null, emoji:"🌸", bg:"#fde8f0", price:149, mrp:199, desc:"Set of 3 adorable floral bookmarks — a book lover's dream gift." },
+  { id:5, name:"Sage Baby Booties", cat:"crochet", tag:"bestseller", emoji:"🍃", bg:"#e8f5e9", price:349, mrp:499, desc:"Tiny crocheted booties in sage green. Perfect new baby gift." },
+  { id:6, name:"Terracotta Plant Hanger", cat:"crochet", tag:null, emoji:"🪴", bg:"#fbe8df", price:449, mrp:599, desc:"Macramé-style crochet plant hanger. Holds pots up to 15cm dia." },
+  { id:7, name:"Rainbow Scrunchie Bundle", cat:"crochet", tag:"new", emoji:"🎀", bg:"#fff0f5", price:249, mrp:349, desc:"Set of 5 chunky crochet scrunchies in a rainbow of pastels." },
+  { id:8, name:"Crochet Butterfly Mobile", cat:"crochet", tag:"limited", emoji:"🦋", bg:"#e8f4fd", price:799, mrp:1099, desc:"Dreamy hanging mobile with hand-crocheted butterflies. Nursery favourite." },
+  // HANKIES
+  { id:9, name:"Vintage Lace Hankie Set", cat:"hankie", tag:"bestseller", emoji:"🌿", bg:"#f5f0e8", price:399, mrp:549, desc:"Set of 3 cotton hankies with delicate embroidered lace borders." },
+  { id:10, name:"Floral Embroidery Hankie", cat:"hankie", tag:null, emoji:"🌷", bg:"#fde8f0", price:199, mrp:279, desc:"Single hankie with hand-embroidered pink rose motifs. Washable cotton." },
+  { id:11, name:"Bride & Groom Hankie Duo", cat:"hankie", tag:"limited", emoji:"💍", bg:"#fff8e1", price:549, mrp:699, desc:"Matching his-and-hers hankies — a sweet wedding keepsake." },
+  { id:12, name:"Monogrammed Cotton Hankie", cat:"hankie", tag:"new", emoji:"✉️", bg:"#e8f0fd", price:279, mrp:349, desc:"Personalise with your initials — classic white with coloured hem." },
+  { id:13, name:"Printed Ditsy Floral Hankie", cat:"hankie", tag:null, emoji:"🌼", bg:"#fff8e1", price:159, mrp:219, desc:"Cheerful tiny flower print on premium soft cotton. Pack of 2." },
+  { id:14, name:"Heritage Cutwork Hankie", cat:"hankie", tag:"limited", emoji:"🕊️", bg:"#f0f5ff", price:329, mrp:449, desc:"Intricate cutwork design inspired by traditional Indian textile art." },
+  // THREAD ART
+  { id:15, name:"Mandala Thread Wall Art", cat:"thread", tag:"bestseller", emoji:"🕸️", bg:"#fde8f0", price:899, mrp:1249, desc:"Stunning hand-knotted mandala in jewel tones. 30cm diameter, ready to hang." },
+  { id:16, name:"Dreamcatcher with Feathers", cat:"thread", tag:"new", emoji:"🪶", bg:"#e8f4fd", price:599, mrp:799, desc:"Boho dreamcatcher with hand-wrapped thread and natural feathers." },
+  { id:17, name:"Tassel Bookmark Trio", cat:"thread", tag:null, emoji:"🎋", bg:"#e8f5e9", price:179, mrp:249, desc:"3 silky thread tassels in dusty rose, sage & cream. Doubles as bookmarks." },
+  { id:18, name:"Ombre Tassel Garland", cat:"thread", tag:"new", emoji:"🌈", bg:"#fff0f5", price:749, mrp:999, desc:"3 metre garland of gradient tassels — perfect for festive décor." },
+  { id:19, name:"Friendship Bracelet Set", cat:"thread", tag:null, emoji:"💛", bg:"#fff8e1", price:299, mrp:399, desc:"Set of 4 hand-knotted friendship bracelets in summer brights." },
+  { id:20, name:"Thread Wrapped Vase", cat:"thread", tag:"limited", emoji:"🏺", bg:"#fbe8df", price:649, mrp:849, desc:"Glass vase beautifully wrapped in gradient embroidery thread. Statement piece." },
+  { id:21, name:"Geometric String Art Frame", cat:"thread", tag:"bestseller", emoji:"🔷", bg:"#e8f0fd", price:1099, mrp:1499, desc:"Laser-precision nail & thread geometric art in navy & gold. 30×30cm frame." },
+  { id:22, name:"Woven Wall Hanging", cat:"thread", tag:null, emoji:"🧵", bg:"#f5f0e8", price:849, mrp:1099, desc:"Textured hand-woven wall piece in neutral cream & sage tones." },
+  // GIFT SETS
+  { id:23, name:"Pamper & Pretty Gift Box", cat:"gift", tag:"bestseller", emoji:"🎀", bg:"#fde8f0", price:1299, mrp:1799, desc:"Curated box: 1 crochet scrunchie, 2 lace hankies & 3 tassels. Gift-wrapped." },
+  { id:24, name:"New Mum Celebration Set", cat:"gift", tag:"limited", emoji:"👶", bg:"#e8f5e9", price:1499, mrp:1999, desc:"Sage booties + 2 hankies + dreamcatcher mobile in a beautiful keepsake box." },
+  { id:25, name:"Desk Delight Set", cat:"gift", tag:"new", emoji:"✏️", bg:"#e8f0fd", price:849, mrp:1099, desc:"Sunflower coasters + 3 bookmarks + tassel bookmark trio. Perfect for your desk." },
+  { id:26, name:"Wedding Favour Bundle", cat:"gift", tag:"new", emoji:"🌹", bg:"#fff0f5", price:1999, mrp:2499, desc:"10 mini hankies + 10 tassel bookmarks in organza bags. MOQ: 1 bundle." },
+  { id:27, name:"Festive Home Décor Set", cat:"gift", tag:"limited", emoji:"🪔", bg:"#fff8e1", price:1599, mrp:2199, desc:"Mandala wall art + tassel garland + thread vase. A complete festive refresh." },
+  { id:28, name:"Self-Care Sunday Kit", cat:"gift", tag:"new", emoji:"🛁", bg:"#fbe8df", price:999, mrp:1349, desc:"Headband + scrunchie bundle + 2 floral hankies in a linen drawstring bag." },
+  { id:29, name:"Bookworm's Bliss Box", cat:"gift", tag:null, emoji:"📚", bg:"#f5f0e8", price:699, mrp:949, desc:"Daisy bookmarks + tassel trio + floral hankie — the reader's perfect trio." },
+  { id:30, name:"Little One's Wonder Set", cat:"gift", tag:"bestseller", emoji:"🌟", bg:"#fff8e1", price:1199, mrp:1599, desc:"Baby booties + butterfly mobile + 2 hankies. Shower gift they'll treasure." },
+];
+
+let cart = {};
+
+function tagHTML(tag) {
+  if (!tag) return '';
+  const cls = tag === 'new' ? 'tag-new' : tag === 'bestseller' ? 'tag-bestseller' : 'tag-limited';
+  const labels = { new:'✦ New', bestseller:'★ Bestseller', limited:'◆ Limited' };
+  return `<div class="product-badge-tag ${cls}">${labels[tag]}</div>`;
+}
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productGrid');
+  const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+  grid.innerHTML = items.map((p, i) => `
+    <div class="product-card" style="animation-delay:${i * 0.04}s" data-cat="${p.cat}">
+      <div class="product-img" style="background:${p.bg}">
+        ${tagHTML(p.tag)}
+        <button class="wishlist-btn" onclick="toggleWish(this)">🤍</button>
+        <span>${p.emoji}</span>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat === 'crochet' ? '🧶 Crochet' : p.cat === 'hankie' ? '🌸 Hankie' : p.cat === 'thread' ? '🪡 Thread Art' : '🎁 Gift Set'}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">
+            ${p.mrp ? `<span>₹${p.mrp}</span>` : ''}₹${p.price}
+          </div>
+          <button class="add-btn" id="btn-${p.id}" onclick="addToCart(${p.id})">
+            + Add
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function addToCart(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  cart[id] = cart[id] ? { ...cart[id], qty: cart[id].qty + 1 } : { ...p, qty: 1 };
+  updateCartUI();
+  showToast(`✓ ${p.name} added to cart!`);
+  const btn = document.getElementById('btn-' + id);
+  if (btn) { btn.classList.add('added'); btn.textContent = '✓ Added'; setTimeout(() => { btn.classList.remove('added'); btn.textContent = '+ Add'; }, 1500); }
+}
+
+function removeFromCart(id) {
+  delete cart[id];
+  updateCartUI();
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) removeFromCart(id);
+  else updateCartUI();
+}
+
+function toggleWish(btn) {
+  btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+}
+
+function updateCartUI() {
+  const items = Object.values(cart);
+  const count = items.reduce((s, i) => s + i.qty, 0);
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+  document.getElementById('checkoutBtn').disabled = items.length === 0;
+
+  const el = document.getElementById('cartItems');
+  if (items.length === 0) {
+    el.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🧶</div><p>Your cart is empty — fill it with something beautiful!</p></div>`;
+    return;
+  }
+  el.innerHTML = items.map(i => `
+    <div class="cart-item">
+      <div class="cart-item-icon" style="background:${i.bg}">${i.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${i.name}</div>
+        <div class="cart-item-cat">${i.cat}</div>
+        <div class="cart-item-bottom">
+          <span class="cart-item-price">₹${(i.price * i.qty).toLocaleString('en-IN')}</span>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(${i.id}, -1)">−</button>
+            <span class="qty-num">${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+            <button class="remove-btn" onclick="removeFromCart(${i.id})">🗑</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCart() {
+  document.getElementById('cartPanel').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function checkoutWhatsApp() {
+  const items = Object.values(cart);
+  if (!items.length) return;
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = items.map(i => `• ${i.name} × ${i.qty} = ₹${(i.price * i.qty).toLocaleString('en-IN')}`).join('\n');
+  const shipping = total >= 499 ? 'Free 🎉' : '₹60 (free above ₹499)';
+  const msg = `🌸 *Knot & Petal — New Order!* 🌸\n\n${lines}\n\n💰 *Total: ₹${total.toLocaleString('en-IN')}*\n🚚 Shipping: ${shipping}\n\nPlease share my delivery address and confirm availability. Thank you! ✿`;
+  window.open(`https://wa.me/917276027864?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Init
+renderProducts();
+</script>
+</body>
+</html>
